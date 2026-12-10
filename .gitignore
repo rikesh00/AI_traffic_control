@@ -1,8 +1,36 @@
+
+# Python virtual environments
 venv/
+.venv/
+
+# Python cache
 __pycache__/
-*.mp4
+*.py[cod]
+
+# Model weights
 *.pt
-*.jpg
+*.onnx
+
+# Large video files
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Datasets and extracted frames
 datasets/
 frames/
+
+# YOLO and experiment outputs
 runs/
+
+# Local environment snapshot
+packages_before_gpu.txt
+
+# Environment variables
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
