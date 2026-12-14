@@ -5,7 +5,7 @@ import cv2
 import torch
 from ultralytics import YOLO
 
-VIDEO = "balkumari.mp4"
+VIDEO = "lane1.mp4"
 MODEL = "yolo11s.pt"
 
 IMAGE_SIZES = [640, 960, 1280]

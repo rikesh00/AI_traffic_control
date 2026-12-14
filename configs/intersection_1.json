@@ -1,0 +1,7 @@
+
+{
+    "intersection_id": "INTERSECTION_1",
+    "video_path": "lane1.mp4",
+    "roi_path": "roi_lane1.json",
+    "lane_id": "LANE_1"
+}

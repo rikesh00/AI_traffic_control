@@ -5,9 +5,9 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
-VIDEO = "balkumari.mp4"
+VIDEO = "lane1.mp4"
 
-with open("roi_balkumari.json", "r") as f:
+with open("roi_lane1.json", "r") as f:
     ROI = np.array(json.load(f), dtype=np.int32)
 
 # COCO class IDs: car, motorcycle, bus, truck
@@ -107,7 +107,7 @@ while True:
         2
     )
 
-    cv2.imshow("Balkumari - Vehicle Tracking", frame)
+    cv2.imshow("Lane 1 - Vehicle Tracking", frame)
 
     # Preserve approximately original playback speed
     delay = max(1, int(1000 / (fps / 2)))

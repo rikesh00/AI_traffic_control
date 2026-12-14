@@ -4,7 +4,7 @@ import time
 
 from video_reader import VideoReader
 
-video = VideoReader("balkumari.mp4")
+video = VideoReader("lane1.mp4")
 
 fps = video.fps if video.fps > 0 else 30
 

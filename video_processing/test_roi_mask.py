@@ -6,10 +6,10 @@ from roi_manager import ROIManager
 
 
 # Open video
-video = VideoReader("balkumari.mp4")
+video = VideoReader("lane1.mp4")
 
 # Load single-lane ROI
-roi_manager = ROIManager("roi_balkumari_lane1.json")
+roi_manager = ROIManager("roi_lane1.json")
 
 print("ROI loaded successfully!")
 

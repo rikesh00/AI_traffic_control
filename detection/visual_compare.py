@@ -5,7 +5,7 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
-VIDEO = "balkumari.mp4"
+VIDEO = "lane1.mp4"
 MODEL = "yolo11s.pt"
 
 IMAGE_SIZES = [640, 960, 1280]
@@ -19,7 +19,7 @@ OUTPUT_DIR = "runs/quality_review"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # Load ROI
-with open("roi_balkumari.json", "r") as f:
+with open("roi_lane1.json", "r") as f:
     roi = np.array(json.load(f), dtype=np.int32)
 
 model = YOLO(MODEL)

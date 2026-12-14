@@ -1,8 +1,8 @@
 import cv2, json, sys
 import numpy as np
 
-video = sys.argv[1] if len(sys.argv) > 1 else "balkumari.mp4"
-out = sys.argv[2] if len(sys.argv) > 2 else "roi_balkumari.json"
+video = sys.argv[1] if len(sys.argv) > 1 else "lane1.mp4"
+out = sys.argv[2] if len(sys.argv) > 2 else "roi_lane1.json"
 
 cap = cv2.VideoCapture(video)
 ok, frame = cap.read()
