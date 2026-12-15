@@ -10,13 +10,13 @@ class ROIManager:
         self.roi = self.load_roi()
 
     def load_roi(self):
-        with open(self.roi_path, "r") as file:
+        with open(self.roi_path, "r", encoding="utf-8") as file:
             points = json.load(file)
 
         if len(points) < 3:
             raise ValueError("ROI must contain at least 3 points.")
 
-        roi = np.array(points)
+        roi = np.asarray(points)
 
         if roi.ndim != 2 or roi.shape[1] != 2:
             raise ValueError("ROI coordinates must be [x, y] pairs.")
@@ -35,12 +35,18 @@ class ROIManager:
     def validate_frame(self, frame):
         height, width = frame.shape[:2]
 
-        if np.any(self.roi[:, 0] < 0) or np.any(self.roi[:, 0] >= width):
+        if (
+            np.any(self.roi[:, 0] < 0)
+            or np.any(self.roi[:, 0] >= width)
+        ):
             raise ValueError(
                 f"ROI X coordinates must be between 0 and {width - 1}."
             )
 
-        if np.any(self.roi[:, 1] < 0) or np.any(self.roi[:, 1] >= height):
+        if (
+            np.any(self.roi[:, 1] < 0)
+            or np.any(self.roi[:, 1] >= height)
+        ):
             raise ValueError(
                 f"ROI Y coordinates must be between 0 and {height - 1}."
             )
@@ -68,18 +74,3 @@ class ROIManager:
         )
 
         return frame
-
-    def apply_mask(self, frame):
-        self.validate_frame(frame)
-
-        mask = np.zeros(frame.shape[:2], dtype=np.uint8)
-
-        cv2.fillPoly(mask, [self.roi], 255)
-
-        masked_frame = cv2.bitwise_and(
-            frame,
-            frame,
-            mask=mask
-        )
-
-        return masked_frame

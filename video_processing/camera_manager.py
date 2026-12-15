@@ -9,6 +9,15 @@ class CameraManager:
     def __init__(self):
         self.cameras = {}
 
+    def show_camera_info(self):
+        for intersection_id, camera in self.cameras.items():
+            video = camera["video"]
+
+            print(f"\n{intersection_id}")
+            print(f"FPS: {video.fps:.2f}")
+            print(f"Resolution: {video.width}x{video.height}")
+            print(f"Total frames: {video.total_frames}")
+
     def add_camera(self, config_path):
         config = ConfigLoader(config_path)
 
@@ -20,12 +29,18 @@ class CameraManager:
             )
 
         video = VideoReader(config.get("video_path"))
-        roi_manager = ROIManager(config.get("roi_path"))
 
-        lane_processor = LaneProcessor(
-            roi_manager=roi_manager,
-            lane_id=config.get("lane_id")
-        )
+        try:
+            roi_manager = ROIManager(config.get("roi_path"))
+
+            lane_processor = LaneProcessor(
+                roi_manager=roi_manager,
+                lane_id=config.get("lane_id")
+            )
+
+        except Exception:
+            video.release()
+            raise
 
         self.cameras[intersection_id] = {
             "video": video,
